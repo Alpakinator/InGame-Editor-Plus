@@ -12,7 +12,7 @@ This is a fork of [InGame Editor+ v47](https://forums.civfanatics.com/threads/in
 
 ## Install
 
-Put this folder in `Documents/My Games/Sid Meier's Civilization 5/MODS/`, remove any older InGame Editor from there, and enable the mod in the game's Mods menu.
+Download [InGame-Editor-Plus.zip](https://github.com/Alpakinator/InGame-Editor-Plus/releases/latest/download/InGame-Editor-Plus.zip), put the folder inside it in `Documents/My Games/Sid Meier's Civilization 5/MODS/`, remove any older InGame Editor from there, and enable the mod in the game's Mods menu.
 
 Needs the Community Patch and Vox Populi. No DLL changes: the mod is UI Lua and XML only.
 

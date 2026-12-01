@@ -1,0 +1,40 @@
+# Pushing a version tag (v<version>) publishes a Release with the mod zip. The zip
+# always has the same name, so this link serves the newest version:
+# https://github.com/Alpakinator/InGame-Editor-Plus/releases/latest/download/InGame-Editor-Plus.zip
+# Inside is the mod folder named after the .modinfo, holding the .modinfo, the
+# files it lists and the LICENSE, ready to drop into MODS. The annotated tag's
+# message becomes the release notes; scripts/tag-release makes the tag and keeps
+# "###" headings.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the tag and the .modinfo
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          python3 scripts/checks.py tag "$TAG"
+      - name: Build the zip and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          modinfo=$(python3 scripts/checks.py shipped | head -n 1)
+          { python3 scripts/checks.py shipped -z; printf 'LICENSE\0'; } | xargs -0 git archive --format=zip \
+            --prefix="${modinfo%.modinfo}/" -o InGame-Editor-Plus.zip HEAD --
+          gh release create "$TAG" InGame-Editor-Plus.zip \
+            --title "Version $(python3 scripts/checks.py version)" --notes-from-tag
