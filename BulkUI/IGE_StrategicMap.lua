@@ -12,6 +12,7 @@ local cityInstances = {}
 local hexInstances = {}
 local fogInstances = {}
 local highlights = {}
+local highlightStyles = {}
 local debugVisible = {}
 
 local width, height = Map.GetGridSize()
@@ -511,11 +512,12 @@ end
 Events.HexFOWStateChanged.Add(OnHexFogEvent);
 
 -------------------------------------------------------------------------------------------------
-local function OnHexHighlight(hexPos, bFlag, color)
+local function OnHexHighlight(hexPos, bFlag, color, style)
 	local x, y = ToGridFromHex(hexPos.x, hexPos.y);
 	local plot = Map.GetPlot(x, y);
 	local index = GetPlotIndex(plot)
 	highlights[index] = color
+	highlightStyles[index] = style or ""
 	UpdatePlot(plot)
 end
 Events.SerialEventHexHighlight.Add(OnHexHighlight)
@@ -527,8 +529,23 @@ local function OnClearHighlights(abc)
 		UpdatePlot(Map.GetPlotByIndex(index))
 	end
 	highlights = {}
+	highlightStyles = {}
 end
 Events.ClearHexHighlights.Add(OnClearHighlights)
+
+-------------------------------------------------------------------------------------------------
+-- IGE clears with ClearHexHighlightStyle because ClearHexHighlights crashes maps wider than 181
+local function OnClearHighlightStyle(style)
+	for index in pairs(highlights) do
+		if highlightStyles[index] == style then
+			highlights[index] = false
+			UpdatePlot(Map.GetPlotByIndex(index))
+			highlights[index] = nil
+			highlightStyles[index] = nil
+		end
+	end
+end
+Events.ClearHexHighlightStyle.Add(OnClearHighlightStyle)
 
 -------------------------------------------------------------------------------------------------
 local function CheckVisibility()

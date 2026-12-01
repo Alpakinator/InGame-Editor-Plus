@@ -383,7 +383,7 @@
 			<Text>Take seat</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IGE_TAKE_SEAT_BUTTON_HELP">
-			<Text>Play as this civilization.[NEWLINE][COLOR_NEGATIVE_TEXT]You won't have full control and you will have to switch back to your original civilization before you can end the turn. Besides this feature may crash the game on some computers!</Text>
+			<Text>Close the editor and play as this civilization from now on. The AI takes over the civilization you leave and finishes its turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_IGE_REVEAL_MAP_BUTTON">
 			<Text>Reveal all</Text>

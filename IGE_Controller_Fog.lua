@@ -10,7 +10,7 @@ local function RestoreFog()
 	if not revealMap then return end
 	print("RestoreFog")
 
-	FOW_SetAll(1);
+	SetAllHexFog(0);
 
 	-- Restore
 	for i = 0, Map.GetNumPlots()-1, 1 do
@@ -28,7 +28,7 @@ local function HideFog()
 	if revealMap then return end
 	print("HideFog")
 
-	FOW_SetAll(0);
+	SetAllHexFog(2);
 	Game.UpdateFOW(true);
 	UI.RequestMinimapBroadcast();
 	revealMap = true

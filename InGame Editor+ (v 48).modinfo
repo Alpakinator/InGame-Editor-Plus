@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Mod id="170c8ed1-b516-4fe2-b571-befeac39d220" version="47">
+<Mod id="170c8ed1-b516-4fe2-b571-befeac39d220" version="48">
   <Properties>
     <Name>InGame Editor+</Name>
     <Teaser>[COLOR_GREEN]Change terrain, units, cities, ...[ENDCOLOR]</Teaser>
@@ -50,18 +50,18 @@
     <File md5="5FA888682CBD625AB88D71D7F1821B9D" import="1">IGE_API_Data.lua</File>
     <File md5="26D9A2438987B90C4191673C91B1775A" import="1">IGE_API_Misc.lua</File>
     <File md5="0F7F2220EBE67BAAD5C3838366C94EFB" import="1">IGE_API_Rivers.lua</File>
-    <File md5="5C50A78571DA1CC1E28427385626D982" import="1">IGE_API_Terrain.lua</File>
+    <File md5="985E0F8652BE0A7DEEDC5C1BE31EF327" import="1">IGE_API_Terrain.lua</File>
     <File md5="0F52577B1BD6F115B2CC100B5265ED61" import="1">IGE_API_UI.lua</File>
     <File md5="5546BD6748DFC7CBD59F6239D90CDB57" import="1">IGE_Controller_All.lua</File>
     <File md5="3A2442A00874833DDDB7EF136D0B9CB1" import="1">IGE_Controller_All.xml</File>
     <File md5="F561C54C7C07BFDDC32C7C7D59AC3DDB" import="1">IGE_Controller_Core.lua</File>
     <File md5="CDAF18E6E94B20C4787F5C6F4DFC5C4C" import="1">IGE_Controller_Debug.lua</File>
-    <File md5="0F3D15FD03FF456964D91DBD5F9FCED8" import="1">IGE_Controller_Fog.lua</File>
+    <File md5="3DCC59A43A7029E7AD1CBAC89B870B65" import="1">IGE_Controller_Fog.lua</File>
     <File md5="FA6F16931589407E88B3076FEB63D459" import="1">IGE_InfoToolTipInclude.lua</File>
     <File md5="F5124E2E1D69912D158F93759556E371" import="1">IGE_Loader.lua</File>
     <File md5="28A52DB9C98E03AAA9609E1478EC8D45" import="1">IGE_Loader.xml</File>
     <File md5="DECA8AFD71E82D42923836B0C0E4352D" import="1">IGE_Utils.lua</File>
-    <File md5="A4074D5EBFD9F522FEE4C169B62B35F5" import="1">IGE_Window.lua</File>
+    <File md5="0B279F3B0B228DC9C1D2A6C761EBB7E2" import="1">IGE_Window.lua</File>
     <File md5="C6619B3596D301293C98E12111566DD5" import="1">IGE_Window.xml</File>
     <File md5="8539E1686278757E2C066188D2B1CCA7" import="1">Art/IgeBarbarian32.dds</File>
     <File md5="E046C18ED442E506BD81F44C00F01B26" import="1">Art/IgeBarbarian64.dds</File>
@@ -105,13 +105,13 @@
     <File md5="18BF24AF30412F79048386C0D6C0C0A3" import="1">BulkUI/IGE_Overlay.xml</File>
     <File md5="B4D07921EA01A86E595C8C6FFA649308" import="1">BulkUI/IGE_ProductionPopup.lua</File>
     <File md5="1FCADE99930687FBBD40CD85C7176EC5" import="1">BulkUI/IGE_ProductionPopup.xml</File>
-    <File md5="565DC2D7C31698BCAE8C8852B229FEF1" import="1">BulkUI/IGE_StrategicMap.lua</File>
+    <File md5="6E0943A1B4175FC6BCA06F5A1DBA1BB5" import="1">BulkUI/IGE_StrategicMap.lua</File>
     <File md5="884EB228F0EB9FEA6FF89F916A4F791A" import="1">BulkUI/IGE_StrategicMap.xml</File>
     <File md5="9C3303E762F69A6518CD16A589B4FEAB" import="1">BulkUI/IGE_WonderPopup.lua</File>
     <File md5="6B5865976523DD86BDF7A5BE476986B9" import="1">BulkUI/IGE_WonderPopup.xml</File>
     <File md5="98F9B8E63C3DF4BA292752C3427901D4" import="0">Localization/changes.txt</File>
     <File md5="C1E454A2257F2B7457573D4683A16E09" import="0">Localization/IGE_DE_DE.xml</File>
-    <File md5="C4FA03BE1283E365F6A5A4611821542F" import="0">Localization/IGE_EN_US.xml</File>
+    <File md5="5B17FDED69DC4450AA6491D1943E6C53" import="0">Localization/IGE_EN_US.xml</File>
     <File md5="356FB073D7D5312E0868D6792F1219BA" import="0">Localization/IGE_ES_ES.xml</File>
     <File md5="D1D8CBC992B39D96F5F85720F455F56B" import="0">Localization/IGE_FR_FR.xml</File>
     <File md5="EABDCB39CA82A919FF3EA0B100BB3883" import="0">Localization/IGE_IT_IT.xml</File>

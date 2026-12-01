@@ -142,7 +142,7 @@ local function OnInitializationError(err)
 
 	-- Restore things up
 	Events.SystemUpdateUI.CallImmediate(SystemUpdateUIType.BulkShowUI);
-	Events.ClearHexHighlights();
+	Events.ClearHexHighlightStyle("");
 	LuaEvents.IGE_Show_Fail();
 	return false
 end
@@ -198,12 +198,44 @@ local function Open()
 end
 
 -------------------------------------------------------------------------------------------------
+-- Hands the human seat to another major civ for good, the way leaving VP's observer mode as a civ does:
+-- our civ goes to the AI, the target becomes human, and handicaps and diplomacy AI follow the swap.
+-- Must be called while the real human player is the active one. Returns whether we now sit there.
+local function TakeSeat(targetID)
+	local target = Players[targetID];
+	if Game.IsGameMultiPlayer() or not target:IsAlive() or target:IsMinorCiv() or target:IsBarbarian() then
+		return false;
+	end
+
+	local oldID = Game.GetActivePlayer();
+	Game.SetAIAutoPlay(1, targetID);			-- we move to an observer slot, our civ goes to the AI
+	if Players[Game.GetActivePlayer()]:IsObserver() then
+		Game.SetAIAutoPlay(0, targetID);		-- and we come back as the target
+	elseif Game.ChangeActivePlayer then
+		-- No slot left for an observer: swap directly. The DLL moves the seat but not the handicaps.
+		local handicap = PreGame.GetHandicap(oldID);
+		local aiHandicap = GameInfo.HandicapInfos.HANDICAP_AI_DEFAULT;
+		Game.ChangeActivePlayer(targetID);
+		PreGame.SetHandicap(targetID, handicap);
+		if aiHandicap then
+			PreGame.SetHandicap(oldID, aiHandicap.ID);
+		end
+	end
+
+	return Game.GetActivePlayer() == targetID and target:IsHuman();
+end
+
+-------------------------------------------------------------------------------------------------
 local function Close(keepBulkUIHidden, takingSeat)
 	if IsVisible() and not busy then
 		SetBusy(true);
-		if not takingSeat then 
-			if Game.GetActivePlayer() ~= IGE.initialPlayerID then
-				Game.SetActivePlayer(IGE.initialPlayerID);
+
+		-- While IGE is open, selecting a civ only switches the view. Whoever is selected when we close is who we play.
+		local seatID = Game.GetActivePlayer();
+		if seatID ~= IGE.initialPlayerID then
+			Game.SetActivePlayer(IGE.initialPlayerID);
+			if not TakeSeat(seatID) then
+				print("IGE: could not take the seat of player "..seatID..", staying as player "..Game.GetActivePlayer());
 			end
 		end
 
@@ -285,7 +317,7 @@ function UpdateMouse(mouseOver, gridX, gridY)
 
 	local shift = UIManager:GetShift();
 	local plot = mouseOver and Map.GetPlot(gridX, gridY) or nil;
-	Events.ClearHexHighlights();
+	Events.ClearHexHighlightStyle("");
 
 	if mouseMode == IGE_MODE_PAINT then
 		if plot then

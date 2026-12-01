@@ -146,6 +146,25 @@ function InvalidateTerrain(plot, resourceChanged)
 end
 
 -------------------------------------------------------------------------------------------------
+-- FOW_SetAll sends one whole-map fog event, which the engine applies to width * width plots of
+-- its render grid, so it writes past the grid on maps wider than 181. There, send the fog plot by plot.
+-- Up to 181 wide, keep the whole-map event: it is the only one the 64-bit patch's fog follows.
+-- fogState is the drawn fog: 0 black, 1 grey, 2 visible. FOW_SetAll takes the other numbering.
+local FOW_SET_ALL_MAX_WIDTH = 181;
+local fowSetAllModes = { [0] = 1, [1] = 2, [2] = 0 };
+function SetAllHexFog(fogState)
+	if Map.GetGridSize() <= FOW_SET_ALL_MAX_WIDTH then
+		FOW_SetAll(fowSetAllModes[fogState]);
+		return;
+	end
+
+	for i = 0, Map.GetNumPlots()-1, 1 do
+		local plot = Map.GetPlotByIndex(i);
+		Events.HexFOWStateChanged(ToHexFromGrid(Vector2(plot:GetX(), plot:GetY())), fogState, false);
+	end
+end
+
+-------------------------------------------------------------------------------------------------
 function CommitFogChanges()
 	if #plotsToFog == 0 then return end
 	print("commit fog changes")
@@ -168,7 +187,7 @@ function CommitFogChanges()
 	end
 
 	-- Apply data
-	FOW_SetAll(1);
+	SetAllHexFog(0);
 	for i = 0, Map.GetNumPlots()-1, 1 do
 		local plot = Map.GetPlotByIndex(i);
 		plot:SetRevealed(playerTeamID, data[i]);
@@ -206,7 +225,7 @@ function CommitTerrainChanges()
 	invalidatedPlotsResources = {};
 
 	if IGE.revealMap then
-		FOW_SetAll(0);
+		SetAllHexFog(2);
 		Game.UpdateFOW(true);
 		UI:RequestMinimapBroadcast();
 	end
